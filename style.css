@@ -1,0 +1,152 @@
+:root {
+  --primary-color: #0077ff;
+  --secondary-color: #0053b3;
+  --bg-light: #ffffff;
+  --text-light: #111;
+  --bg-dark: #121212;
+  --text-dark: #f1f1f1;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background 0.3s, color 0.3s;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* تعديل حجم صندوق تغيير الخلفية */
+#bgChanger {
+  width: 140px !important;
+  height: 40px !important;
+  padding: 5px 8px !important;
+  resize: none !important;
+  overflow: hidden !important;
+  cursor: grab !important;
+  bottom: 20px;
+  left: 20px;
+  top: auto;
+  min-width: unset !important;
+  min-height: unset !important;
+}
+
+#bgChanger label {
+  display: none; /* إخفاء نص "اختر صورة خلفية:" */
+}
+
+#bgInput {
+  width: 100%;
+  height: 30px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+body.day {
+  background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80');
+  color: var(--text-light);
+}
+
+body.night {
+  background-image: url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80');
+  color: var(--text-dark);
+}
+
+header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  background: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+body.night header {
+  background: rgba(18, 18, 18, 0.8);
+}
+
+button {
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.floating-box {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  resize: both;
+  overflow: auto;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+  min-width: 200px;
+  min-height: 150px;
+  left: 20px;
+  top: 80px;
+  box-sizing: border-box;
+}
+
+body.night .floating-box {
+  background: rgba(18, 18, 18, 0.85);
+  color: var(--text-dark);
+}
+
+#heroBox { top: 80px; left: 20px; width: 300px; }
+#videoBox { top: 300px; left: 20px; width: 300px; }
+#contactBox { top: 530px; left: 20px; width: 300px; }
+#bgChanger { bottom: 20px; left: 20px; width: 140px; height: 40px; top: auto; }
+
+iframe, video {
+  width: 100%;
+  border-radius: 8px;
+  height: 150px;
+}
+
+#contactBox form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#contactBox input, #contactBox textarea {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#clock {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 5px 10px;
+  font-family: monospace;
+  border-radius: 5px;
+  font-size: 14px;
+  z-index: 9999;
+}
+
+@media (max-width: 600px) {
+  .floating-box {
+    width: 90% !important;
+    position: static !important;
+    margin: 1rem auto;
+    resize: none;
+  }
+}
